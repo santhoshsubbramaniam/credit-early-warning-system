@@ -15,6 +15,16 @@ spot stress across a portfolio before the headline metrics move.
 > buckets, and regulatory concepts are standard US commercial-banking
 > categories.
 
+## Why this exists
+
+I built this because I believe trouble caught early is trouble you still have a chance to fix.
+
+In credit, by the time the headline numbers move, it is often too late, a business is already in deep, and that is when support gets pulled away, right when it is needed most. I wanted to build something that catches the early signs, a month ahead, even imperfectly, so there is still time to act.
+
+Nothing here is 100 percent certain. No prediction ever is. But even a warning that is only partly right gives a company, and the bank standing beside it, a fighting chance: time to step in, work together, and help the business recover instead of fail. A company that comes back up keeps its people, keeps its doors open, and keeps its access to credit for the future.
+
+That is the heart behind the code. Not just to flag risk, but to give people a chance to come through it.
+
 ## What it does
 
 1. **Monitors** a 600-loan commercial portfolio across 7 standard segments
