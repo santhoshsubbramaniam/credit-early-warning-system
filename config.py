@@ -8,6 +8,7 @@ concepts (FFIEC / regulatory call-report categories), not proprietary to any
 employer. All data used by this project is synthetic.
 """
 
+import os
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -23,6 +24,42 @@ OUTPUTS = ROOT / "outputs"
 
 for _p in (RAW, PROCESSED, SCORES, MEMOS, OUTPUTS):
     _p.mkdir(parents=True, exist_ok=True)
+
+# Where the pipeline reads the portfolio panel from. By default it is the
+# generated synthetic file; point it at a real exported portfolio with
+# `pipeline --input your_file.csv` (which sets CEWS_PANEL for the run). The
+# file must carry the columns in PANEL_REQUIRED_COLUMNS below.
+DEFAULT_PANEL = RAW / "portfolio_panel.csv"
+
+
+def panel_path() -> Path:
+    """Resolve the portfolio panel to read: CEWS_PANEL override, else default."""
+    override = os.environ.get("CEWS_PANEL")
+    return Path(override) if override else DEFAULT_PANEL
+
+
+# The schema a portfolio panel must satisfy to run through the pipeline. One row
+# per loan per month. The generated synthetic file at data/raw/portfolio_panel.csv
+# is itself a valid example of this format.
+PANEL_REQUIRED_COLUMNS = [
+    "loan_id",             # stable loan identifier (same across months)
+    "borrower",            # borrower name
+    "segment",             # one of SEGMENTS
+    "industry",
+    "region",
+    "as_of_month",         # YYYY-MM-DD of the month-end snapshot
+    "month_index",         # 1..N, increasing with time per loan
+    "outstanding_balance", # dollars
+    "commitment",          # dollars
+    "interest_rate",       # percent
+    "risk_rating",         # integer on the RISK_RATINGS scale (higher = worse)
+    "rating_category",     # label for the rating (e.g. Pass, Substandard)
+    "dpd",                 # days past due (integer)
+    "delinquency_bucket",  # one of DELINQUENCY_BUCKETS
+    "non_accrual",         # 0 or 1
+    "utilization",         # drawn / commitment, 0..~1
+    "covenant_status",     # ok | watch | breach
+]
 
 # ---------------------------------------------------------------------------
 # Portfolio taxonomy

@@ -108,14 +108,17 @@ def build(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     feature_cols = NUMERIC_FEATURES + list(seg_dummies.columns)
     enriched = pd.concat([enriched, seg_dummies], axis=1)
 
+    # Score the latest month present, whatever its index, so a real input file
+    # with any number of months of history works, not just a 12-month panel.
+    latest_month = int(enriched["month_index"].max())
     train_df = enriched[enriched["deteriorate_next"].notna()].copy()
-    score_df = enriched[enriched["month_index"] == C.N_MONTHS].copy()
+    score_df = enriched[enriched["month_index"] == latest_month].copy()
 
     return train_df, score_df, feature_cols
 
 
 def load_and_build() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
-    panel = pd.read_csv(C.RAW / "portfolio_panel.csv")
+    panel = pd.read_csv(C.panel_path())
     return build(panel)
 
 

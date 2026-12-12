@@ -59,7 +59,7 @@ def _aggregate(df: pd.DataFrame, by: list[str]) -> pd.DataFrame:
 
 
 def run() -> dict:
-    panel = pd.read_csv(C.RAW / "portfolio_panel.csv")
+    panel = pd.read_csv(C.panel_path())
 
     seg = _aggregate(panel, ["as_of_month", "month_index", "segment"])
     seg = seg.sort_values(["segment", "month_index"])

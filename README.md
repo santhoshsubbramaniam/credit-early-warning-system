@@ -100,6 +100,21 @@ Re-score and refresh on the existing data (no regeneration):
 python -m src.pipeline
 ```
 
+### Run it on your own portfolio
+
+The synthetic data is only the default. Point the pipeline at a real exported
+portfolio and the whole thing (scoring, reason codes, memos, dashboard) runs on
+your numbers, no code changes:
+
+```bash
+python -m src.pipeline --input path/to/your_portfolio.csv
+```
+
+The file must be one row per loan per month and carry the columns listed under
+Data format below. The pipeline validates the file first and tells you exactly
+which columns are missing before it does anything, so a wrong file fails fast
+and clearly instead of producing a misleading dashboard.
+
 ### Using the Claude API for memos (optional)
 
 By default the memos are generated from a deterministic template, so the project
@@ -113,6 +128,35 @@ python -m src.pipeline
 
 The memo prompt is grounded strictly in the structured facts for each loan, with
 an explicit instruction not to invent any number or detail that is not provided.
+
+## Data format
+
+To run on a real portfolio (`--input your_file.csv`), provide a CSV with **one
+row per loan per month** and these columns. The generated file at
+`data/raw/portfolio_panel.csv` is itself a valid example to copy the shape from.
+
+| Column | Meaning |
+|--------|---------|
+| `loan_id` | Stable loan identifier, the same across its months |
+| `borrower` | Borrower name |
+| `segment` | Loan segment (e.g. C&I, CRE, Construction, Multifamily, Residential, Consumer) |
+| `industry` | Borrower industry |
+| `region` | Geographic region |
+| `as_of_month` | Month-end snapshot date, `YYYY-MM-DD` |
+| `month_index` | 1, 2, 3 ... increasing with time for each loan |
+| `outstanding_balance` | Current outstanding, in dollars |
+| `commitment` | Total committed amount, in dollars |
+| `interest_rate` | Rate, in percent |
+| `risk_rating` | Internal risk rating as an integer, higher = worse |
+| `rating_category` | Rating label (e.g. Pass, Special Mention, Substandard) |
+| `dpd` | Days past due, integer |
+| `delinquency_bucket` | Current, 1-29 DPD, 30-89 DPD, or 90+ DPD |
+| `non_accrual` | 1 if on non-accrual, else 0 |
+| `utilization` | Drawn / commitment, roughly 0 to 1 |
+| `covenant_status` | ok, watch, or breach |
+
+The risk-rating scale, delinquency buckets, and concentration limits live in
+`config.py`, so you can tune them to your own policy without touching the model.
 
 ## Outputs
 
