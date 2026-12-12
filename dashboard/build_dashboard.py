@@ -112,6 +112,7 @@ def _watchlist_table(wl: pd.DataFrame, n: int = 20) -> str:
     rows = []
     for _, r in wl.head(n).iterrows():
         reasons = ", ".join([x for x in [r.get("reason_1"), r.get("reason_2")] if isinstance(x, str) and x])
+        reasons = reasons[:1].upper() + reasons[1:]  # capitalize first letter
         color = BAND_COLOR.get(r["band"], MUTED)
         rows.append(
             f"<tr><td><span class='pill' style='background:{color}'>{r['band']}</span></td>"
@@ -123,7 +124,7 @@ def _watchlist_table(wl: pd.DataFrame, n: int = 20) -> str:
             f"<td><small>{reasons}</small></td></tr>"
         )
     return (
-        "<table><thead><tr><th>Band</th><th class='num'>Score</th><th>Borrower</th>"
+        "<table><thead><tr><th>Early-warning (EW)</th><th class='num'>EW Score</th><th>Borrower</th>"
         "<th class='num'>Exposure</th><th>Rating</th><th>Delinquency</th>"
         "<th>Top drivers</th></tr></thead><tbody>"
         + "".join(rows) + "</tbody></table>"
@@ -146,10 +147,10 @@ h1 { font-size: 22px; margin: 0 0 2px; }
 .card { background: #fff; border: 1px solid #e6e9ee; border-radius: 10px; padding: 18px 18px 8px; margin-bottom: 22px; }
 .card h2 { font-size: 15px; margin: 0 0 14px; }
 .grid2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f4; vertical-align: top; }
 th { font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: #6b7785; }
-td.num, th.num { text-align: right; }
+td.num, th.num { text-align: left; }
 small { color: #6b7785; }
 .pill { color: #fff; border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 700; }
 .bad { color: #c0392b; font-weight: 700; }
@@ -216,9 +217,10 @@ def run() -> Path:
         + "</div>"
         + f"<div class='card'><h2>Segment view (latest month)</h2>{_segment_table(seg_latest)}</div>"
         + f"<div class='card'><h2>Top 20 watchlist</h2>{_watchlist_table(wl)}"
-          f"<p class='foot'>Scores are modeled probability of deterioration in the next "
-          f"month, on synthetic data. Reason codes come from the logistic model's "
-          f"per-loan feature contributions.</p></div>"
+          f"<p class='foot'>Early-warning score is the modeled probability a loan "
+          f"deteriorates next month, not its current rating, so a currently-Pass loan "
+          f"can rank high if its trajectory is worsening. Reason codes come from the "
+          f"model's per-loan feature contributions. Synthetic data.</p></div>"
         + "</div></body></html>"
     )
 
