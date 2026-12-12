@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local environment
+.env
+
+# Note: the synthetic data under data/ and the artifacts under outputs/ are kept
+# in the repo on purpose, so the project demonstrates itself without a run.

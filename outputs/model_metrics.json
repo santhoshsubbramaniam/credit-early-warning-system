@@ -1,0 +1,13 @@
+{
+  "n_train": 4620,
+  "n_test": 1980,
+  "base_rate": 0.02181818181818182,
+  "logistic_regression": {
+    "roc_auc": 0.7471,
+    "pr_auc": 0.0999
+  },
+  "gradient_boosting": {
+    "roc_auc": 0.7471,
+    "pr_auc": 0.0645
+  }
+}

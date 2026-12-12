@@ -1,0 +1,33 @@
+{
+  "as_of_month": "2026-11-01",
+  "months_of_history": 12,
+  "total_outstanding": 2142667092.0,
+  "loan_count": 600,
+  "pct_90plus": 0.0071,
+  "pct_non_accrual": 0.0033,
+  "pct_criticized": 0.0661,
+  "wavg_risk_rating": 3.14,
+  "trend_vs_start": {
+    "pct_90plus": 0.0071,
+    "pct_non_accrual": 0.0033,
+    "pct_criticized": 0.0661
+  },
+  "concentration_breaches": [
+    {
+      "segment": "CRE",
+      "concentration": 0.356,
+      "limit": 0.3
+    },
+    {
+      "segment": "Construction",
+      "concentration": 0.125,
+      "limit": 0.12
+    },
+    {
+      "segment": "Multifamily",
+      "concentration": 0.3071,
+      "limit": 0.2
+    }
+  ],
+  "concentration_approaching": []
+}
